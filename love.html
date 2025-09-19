@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do you love me?</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffe4ec;
+      font-family: 'Comic Sans MS', sans-serif;
+      text-align: center;
+      overflow: hidden; /* biar tombol nggak keluar layar */
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 40px;
+      color: #333;
+    }
+    .btn {
+      padding: 12px 30px;
+      margin: 15px;
+      font-size: 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: absolute;
+    }
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      position: relative;
+    }
+    #yesBtn:hover {
+      background: #e60045;
+      transform: scale(1.1);
+    }
+    #noBtn {
+      background: #ccc;
+      color: black;
+    }
+    #result {
+      display: none;
+      margin-top: 40px;
+      font-size: 24px;
+      color: #ff4d6d;
+    }
+    #result img {
+      width: 220px;
+      margin-top: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>Do you love me? 🐻💕</h1>
+  <button class="btn" id="yesBtn">Yes 💖</button>
+  <button class="btn" id="noBtn">No 😤🤬🤬</button>
+
+  <div id="result">
+    <p>Yay! I love you too CIIKA❤️</p>
+    <!-- Foto lokal dari HP, pastikan nama filenya sama -->
+    <img src="ciika.jpg" alt="Cute Picture">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+
+    // Fungsi untuk kabur acak
+    function moveNoBtn() {
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    // Tombol No kabur saat diarahkan
+    noBtn.addEventListener("mouseover", moveNoBtn);
+
+    // Tombol No juga kabur saat ditekan
+    noBtn.addEventListener("click", moveNoBtn);
+
+    // Tombol Yes
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+    });
+  </script>
+</body>
+</html>
